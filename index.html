@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анна Ахматова | Полное собрание: Война · Послевоенное · Итоги</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ОСНОВНЫЕ СТИЛИ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fcf9f5;
+            color: #2c3e50;
+            line-height: 1.8;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        /* НАВИГАЦИЯ */
+        .navbar {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            color: #fff !important;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 500;
+            margin: 0 15px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #fff !important;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link.active {
+            border-bottom: 3px solid;
+        }
+        
+        /* ДИНАМИЧЕСКАЯ ТЕМА */
+        .theme-war .nav-link.active {
+            border-bottom-color: #b22222;
+        }
+        
+        .theme-postwar .nav-link.active {
+            border-bottom-color: #c49a6c;
+        }
+        
+        .theme-legacy .nav-link.active {
+            border-bottom-color: #8f7e6b;
+        }
+        
+        /* ГЕРОЙ СЕКЦИИ - ДИНАМИЧЕСКИЙ */
+        .hero-section {
+            background-size: cover !important;
+            background-position: center !important;
+            background-attachment: fixed !important;
+            color: white;
+            padding: 200px 0 150px;
+            margin-top: 76px;
+            position: relative;
+            transition: all 0.5s;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+        }
+        
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 2.2rem;
+            font-style: italic;
+            max-width: 900px;
+            margin: 0 auto;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* КАРТОЧКИ */
+        .content-card {
+            background: white;
+            border: none;
+            border-radius: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            transition: all 0.3s;
+            height: 100%;
+            border-bottom: 4px solid;
+        }
+        
+        .theme-war .content-card {
+            border-bottom-color: #b22222;
+        }
+        
+        .theme-postwar .content-card {
+            border-bottom-color: #c49a6c;
+        }
+        
+        .theme-legacy .content-card {
+            border-bottom-color: #8f7e6b;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .card-header-custom {
+            background: #f8f9fa;
+            padding: 20px 25px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .card-header-custom h3 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+        
+        .poetry-block {
+            background: #faf0e6;
+            padding: 30px;
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 2;
+            border-left: 5px solid;
+            margin: 20px 0;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .theme-war .poetry-block {
+            border-left-color: #b22222;
+        }
+        
+        .theme-postwar .poetry-block {
+            border-left-color: #c49a6c;
+        }
+        
+        .theme-legacy .poetry-block {
+            border-left-color: #8f7e6b;
+        }
+        
+        /* ТАЙМЛАЙН */
+        .timeline-item {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-left: 6px solid;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .theme-war .timeline-item {
+            border-left-color: #b22222;
+        }
+        
+        .theme-postwar .timeline-item {
+            border-left-color: #c49a6c;
+        }
+        
+        .theme-legacy .timeline-item {
+            border-left-color: #8f7e6b;
+        }
+        
+        .timeline-year {
+            font-size: 2.5rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+        
+        /* ЦИТАТЫ */
+        .quote-section {
+            padding: 80px 0;
+            margin: 50px 0;
+            color: white;
+            background-size: cover !important;
+            background-attachment: fixed !important;
+            position: relative;
+        }
+        
+        .quote-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+        }
+        
+        .quote-section .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .big-quote {
+            font-size: 2.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            line-height: 1.5;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        /* ТАБЛИЦЫ */
+        .table-custom {
+            background: white;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table-custom th {
+            background: #f8f9fa;
+            padding: 15px;
+            font-weight: 600;
+        }
+        
+        .table-custom td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .table-custom tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* ФУТЕР */
+        footer {
+            background: #1a1a1a;
+            color: #f0f0f0;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+        
+        /* КНОПКИ */
+        .btn-theme {
+            padding: 12px 40px;
+            border: none;
+            border-radius: 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            color: white;
+        }
+        
+        .btn-war {
+            background: #b22222;
+        }
+        
+        .btn-postwar {
+            background: #c49a6c;
+        }
+        
+        .btn-legacy {
+            background: #8f7e6b;
+        }
+        
+        .btn-theme:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            color: white;
+        }
+        
+        /* АДАПТАЦИЯ */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            .big-quote {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="theme-war">
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-feather-alt me-3"></i>А.А. Ахматова
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-theme="war">ВОЙНА</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-theme="postwar">ПОСЛЕВОЕННОЕ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-theme="legacy">ИТОГИ</a>
+                    </li>
+                </ul>
+                <div class="navbar-text text-white">
+                    <i class="far fa-user me-2"></i>Коннов Артём
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ДИНАМИЧЕСКАЯ ГЕРОЙ СЕКЦИЯ -->
+    <section class="hero-section" id="heroSection">
+        <div class="container text-center">
+            <h1 class="hero-title" id="heroTitle">ВОЙНА</h1>
+            <p class="hero-subtitle" id="heroSubtitle">в судьбе и поэзии Анны Ахматовой (1941-1945)</p>
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <p class="lead fs-4" id="heroDesc">"Я была тогда с моим народом, там, где мой народ, к несчастью, был" — эти строки стали пророческими. В годы Великой Отечественной войны голос Ахматовой зазвучал с небывалой силой, слившись с голосом всего народа.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОСНОВНОЙ КОНТЕЙНЕР -->
+    <main class="container my-5 py-4">
+        
+        <!-- КОНТЕНТ ДЛЯ ТЕМЫ "ВОЙНА" (по умолчанию виден) -->
+        <div id="warContent">
+            <!-- БЛОК 1: ДЕТАЛЬНАЯ БИОГРАФИЯ ВОЕННЫХ ЛЕТ -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">1941-1945: Летопись войны</h2>
+                    <div class="content-card p-4">
+                        <p class="fs-5">Война застала Анну Ахматову в Ленинграде. Ей было 52 года. За плечами — расстрел бывшего мужа Николая Гумилёва (1921), арест сына Льва Гумилёва (1935, 1938), годы литературной травли и запрета на публикации. Казалось, у поэтессы были все основания покинуть город или уйти в тень. Но произошло обратное.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>22 июня 1941 года:</strong> Ахматова узнаёт о начале войны на даче в Комарово. Немедленно возвращается в Ленинград. В первые же дни записывается в пожарную дружину, дежурит на крышах Фонтанного дома, тушит зажигательные бомбы. В дневнике появляется запись: "Страха нет. Есть только гнев и желание работать".</p>
+                        
+                        <p class="fs-5 mt-4"><strong>23 июня 1941 года:</strong> Пишет стихотворение "Клятва", которое через несколько дней публикует газета "Правда". Это первое публичное выступление Ахматовой за многие годы. Стихи перепечатывают фронтовые газеты, их заучивают наизусть, передают из уст в уста. Ахматова становится голосом сопротивления.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>Сентябрь-октябрь 1941 года:</strong> Тяжелейшие месяцы блокады. Ахматова отказывается от эвакуации, хотя ей предлагают вылететь одним из первых самолётов. Позже друзья настояли на отъезде. 30 сентября она вылетает в Москву, оттуда в Чистополь, затем в Казань и, наконец, в Ташкент.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1942-1944 годы:</strong> Ташкентская эвакуация. Несмотря на болезни (тиф, малярия), Ахматова много работает. Пишет стихи цикла "Ветер войны", работает над "Поэмой без героя". В Ташкенте сближается с Фаиной Раневской, Лидией Чуковской. Выходит первый за долгие годы сборник стихов.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1944 год:</strong> Возвращение в Ленинград. Город в руинах, но Ахматова счастлива. Она пишет цикл стихов о возвращении, выступает в госпиталях, встречается с блокадниками. Впечатления от разрушенного города войдут в позднюю лирику.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1945 год:</strong> День Победы Ахматова встречает в Ленинграде. Пишет стихотворение "Победителям". Но радость омрачена: сын Лев Гумилёв всё ещё в лагерях. Война для Ахматовой не закончилась в мае 1945-го.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 2: ПОЛНОЕ СОБРАНИЕ ВОЕННЫХ СТИХОВ -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">Военная лирика: полное собрание</h2>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <h3>«Клятва» (июль 1941)</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="poetry-block">
+                                <i class="fas fa-quote-left me-2 opacity-50"></i>
+                                И та, что сегодня прощается с милым, —<br>
+                                Пусть боль свою в силу она переплавит.<br>
+                                Мы детям клянемся, клянемся могилам,<br>
+                                Что нас покориться никто не заставит!<br>
+                                <i class="fas fa-quote-right ms-2 opacity-50 float-end"></i>
+                            </div>
+                            <p class="mt-3"><strong>История создания:</strong> Написано через день после начала войны. Опубликовано в "Правде" 27 июня 1941 года. Стало гимном женского мужества. Строки переписывали на фронте, отправляли в письмах.</p>
+                            <p><strong>Анализ:</strong> Ахматова использует библейские мотивы (клятва, завет), но наполняет их современным содержанием. Образ "детей" и "могил" — это священная память, которая не позволяет отступить.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <h3>«Мужество» (февраль 1942)</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="poetry-block">
+                                <i class="fas fa-quote-left me-2 opacity-50"></i>
+                                Мы знаем, что ныне лежит на весах<br>
+                                И что совершается ныне.<br>
+                                Час мужества пробил на наших часах,<br>
+                                И мужество нас не покинет.<br>
+                                Не страшно под пулями мертвыми лечь,<br>
+                                Не горько остаться без крова, —<br>
+                                И мы сохраним тебя, русская речь,<br>
+                                Великое русское слово.
+                            </div>
+                            <p class="mt-3"><strong>История создания:</strong> Написано в Ташкенте, опубликовано в "Правде" в марте 1942. Стало одним из самых известных стихотворений военных лет.</p>
+                            <p><strong>Анализ:</strong> Здесь Ахматова поднимается до философского осмысления войны. Главное сокровище, которое надо защитить — русский язык, культура. "Великое русское слово" становится символом национального бытия.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <h3>«Птицы смерти в зените стоят...» (1941)</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="poetry-block">
+                                Птицы смерти в зените стоят.<br>
+                                Кто идет выручать Ленинград?<br>
+                                Не шумите вокруг — он дышит,<br>
+                                Он живой еще, он все слышит...
+                            </div>
+                            <p><strong>Контекст:</strong> Стихотворение о блокаде. "Птицы смерти" — самолёты Люфтваффе. Образ "живого, дышащего" Ленинграда потрясал современников.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <h3>«Первый дальнобойный в Ленинграде» (1941)</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="poetry-block">
+                                И в пестрой суете людской<br>
+                                Все изменилось вдруг.<br>
+                                Но это был не городской,<br>
+                                И далекий это звук.
+                            </div>
+                            <p><strong>Анализ:</strong> Точная фиксация момента первого артобстрела. Ахматова передаёт ощущение внезапности, когда привычный мир рушится.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <h3>«Из наказанных ворот...» (1942)</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="poetry-block">
+                                Из наказанных ворот<br>
+                                Шла солдатка на завод.<br>
+                                И катилась, как с горы,<br>
+                                Тень блокадной той поры.
+                            </div>
+                            <p><strong>Тема:</strong> Женщины, заменившие мужчин у станков. Трудовой фронт.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <h3>«Победителям» (1945)</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="poetry-block">
+                                Сзади Нарвские были ворота,<br>
+                                Впереди была только смерть...<br>
+                                Так советская шла пехота<br>
+                                Прямо в желтые жерла стернь.
+                            </div>
+                            <p><strong>Значение:</strong> Нет победной эйфории — только горечь потерь и память о павших.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 3: ХРОНОЛОГИЯ ВОЙНЫ (ПОДРОБНО) -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">Детальная хронология: война в судьбе Ахматовой</h2>
+                </div>
+                <div class="col-12">
+                    <div class="timeline-item">
+                        <div class="timeline-year">Июнь 1941</div>
+                        <h4>22 июня — начало войны. 23 июня — написана "Клятва".</h4>
+                        <p>Ахматова в Ленинграде. Вступает в пожарную дружину. 27 июня "Клятва" опубликована в "Правде". Начинает выступать по радио. В одной из радиоречей говорит: "Я сейчас обращаюсь к вам, жёны и матери красноармейцев. Я сама жена солдата и мать троих сыновей..." (хотя у неё один сын, это поэтическое обобщение).</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">Сентябрь 1941</div>
+                        <h4>Начало блокады. Отказ от эвакуации</h4>
+                        <p>8 сентября замкнулось блокадное кольцо. Ахматова отказывается эвакуироваться. Пишет "Ветер войны". В конце сентября начинает писать "Поэму без героя". В дневнике: "Город наш посыпался как-то сразу, точно его мешками били".</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">Октябрь 1941</div>
+                        <h4>Эвакуация в Москву</h4>
+                        <p>По настоянию друзей и властей Ахматову эвакуируют в Москву на военном самолёте. Перед отъездом пишет: "А вы, мои друзья последнего призыва! / Чтоб вас оплакивать, мне жизнь сохранена".</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">1942</div>
+                        <h4>Ташкент</h4>
+                        <p>Из Москвы через Чистополь и Казань Ахматова попадает в Ташкент. Живёт там до 1944 года. Пишет "Мужество", продолжает "Поэму без героя". Знакомится с Фаиной Раневской. Выходит сборник стихов. Болеет тифом.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">1943</div>
+                        <h4>Творчество в эвакуации</h4>
+                        <p>Переводит узбекских поэтов. Пишет лирический цикл "Луна в зените". В личных записях: "Ташкент зацветает. А я всё думаю о Ленинграде. Он снится мне каждую ночь".</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">1944</div>
+                        <h4>Возвращение в Ленинград</h4>
+                        <p>В мае возвращается в Ленинград. Пишет цикл стихов о возвращении: "Вновь подарен мне дремотой / Наш последний звёздный рай...". Выступает в госпиталях, встречается с выжившими.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">1945</div>
+                        <h4>Победа</h4>
+                        <p>9 мая Ахматова в Ленинграде. Пишет "Победителям". Но радость омрачена судьбой сына, который всё ещё в заключении. Война для неё продолжается.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 4: АНАЛИТИКА -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="quote-section" style="background-image: url('https://images.unsplash.com/photo-1541271691003-1c7137a44e06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="container">
+                            <div class="big-quote text-center">
+                                <i class="fas fa-quote-left fa-3x mb-4 opacity-50"></i>
+                                <p>Я не переставала писать стихи в самые страшные дни. Это было моим долгом перед теми, кто не мог уже писать. Перед мёртвыми и живыми.</p>
+                                <p class="mt-3">— Из дневников А.А. Ахматовой</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mt-4">
+                    <div class="content-card p-4">
+                        <h3>Тематические доминанты военной лирики</h3>
+                        <ul class="list-group list-group-flush mt-3">
+                            <li class="list-group-item"><i class="fas fa-check-circle me-2" style="color: #b22222;"></i> <strong>Мужество и стойкость</strong> — главная тема. Женщина не плачет, а берёт в руки оружие.</li>
+                            <li class="list-group-item"><i class="fas fa-check-circle me-2" style="color: #b22222;"></i> <strong>Материнство и жертва</strong> — образ матери, провожающей сына.</li>
+                            <li class="list-group-item"><i class="fas fa-check-circle me-2" style="color: #b22222;"></i> <strong>Город-воин</strong> — Ленинград как живое существо.</li>
+                            <li class="list-group-item"><i class="fas fa-check-circle me-2" style="color: #b22222;"></i> <strong>Память и долг</strong> — клятвы мёртвым.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mt-4">
+                    <div class="content-card p-4">
+                        <h3>Художественные особенности</h3>
+                        <ul class="list-group list-group-flush mt-3">
+                            <li class="list-group-item"><i class="fas fa-star me-2" style="color: #b22222;"></i> <strong>Библейские мотивы:</strong> пророческая лексика, псалмы.</li>
+                            <li class="list-group-item"><i class="fas fa-star me-2" style="color: #b22222;"></i> <strong>Разговорная интонация:</strong> стихи как клятва, молитва.</li>
+                            <li class="list-group-item"><i class="fas fa-star me-2" style="color: #b22222;"></i> <strong>Точность деталей:</strong> реалии блокады.</li>
+                            <li class="list-group-item"><i class="fas fa-star me-2" style="color: #b22222;"></i> <strong>Эпичность:</strong> "я" заменяется "мы".</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 5: ОТЗЫВЫ СОВРЕМЕННИКОВ -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">Современники о военной лирике</h2>
+                </div>
+                <div class="col-md-4">
+                    <div class="content-card p-4">
+                        <i class="fas fa-quote-left fa-2x mb-3 opacity-50"></i>
+                        <p>"Ахматова в годы войны писала так, как будто всю жизнь только и готовилась к этому часу. Её голос, всегда такой личный и трепетный, вдруг приобрёл силу трубы, зовущей на битву."</p>
+                        <p class="text-end"><strong>— Лидия Чуковская</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="content-card p-4">
+                        <i class="fas fa-quote-left fa-2x mb-3 opacity-50"></i>
+                        <p>"Военные стихи Ахматовой — это не просто стихи о войне. Это поэзия великого терпения и великой веры. Она верила в победу тогда, когда многие теряли надежду."</p>
+                        <p class="text-end"><strong>— Корней Чуковский</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="content-card p-4">
+                        <i class="fas fa-quote-left fa-2x mb-3 opacity-50"></i>
+                        <p>"Когда я слышал по радио голос Ахматовой, читающей "Мужество", я понимал: мы победим. Потому что такой голос нельзя заглушить никакими пушками."</p>
+                        <p class="text-end"><strong>— Из писем фронтовиков</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- КОНТЕНТ ДЛЯ ТЕМЫ "ПОСЛЕВОЕННОЕ ДЕСЯТИЛЕТИЕ" (скрыт по умолчанию) -->
+        <div id="postwarContent" style="display: none;">
+            <!-- БЛОК 1: ДЕТАЛЬНАЯ БИОГРАФИЯ -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">1945-1955: Первое послевоенное десятилетие</h2>
+                    <div class="content-card p-4">
+                        <p class="fs-5">Послевоенные годы стали для Ахматовой временем сложнейших испытаний: от краткого признания до жесточайшей травли, от надежд на освобождение сына до осознания необратимости потерь. Это десятилетие вместило в себя и триумф (встречи с молодыми поэтами, работа над "Поэмой без героя"), и трагедию (постановление 1946 года, исключение из Союза писателей).</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1945 год:</strong> Первые послевоенные месяцы. Ахматова живёт в Ленинграде, работает над "Поэмой без героя". К ней приходят молодые поэты — будущие "ахматовские сироты". В августе происходит знакомство с Исайей Берлиным, которое будет иметь далеко идущие последствия.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1946 год:</strong> Трагический перелом. 14 августа выходит постановление Оргбюро ЦК ВКП(б) "О журналах "Звезда" и "Ленинград"". Ахматова подвергается уничтожающей критике, её называют "полумонахиней-блудницей, блудодействующей с молитвой". Её исключают из Союза писателей, перестают печатать. Наступает период "молчания", длившийся несколько лет.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1947-1949 годы:</strong> Время внутренней эмиграции. Ахматова почти не пишет стихов, занимается переводами, чтобы заработать на жизнь. Переводит корейских, китайских, европейских поэтов. Продолжает тайно работать над "Поэмой без героя".</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1949 год:</strong> Новый удар — арест сына Льва Гумилёва (в третий раз). Чтобы помочь ему, Ахматова пишет цикл "Слава миру!" — вынужденные, идеологически выдержанные стихи. Сама она называла их "чудовищными" и не включала в сборники.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1950-1953 годы:</strong> Борьба за сына. Ахматова пишет многочисленные прошения, дежурит в очередях в тюрьмы, отдаёт все силы, чтобы облегчить участь Льва. Эти годы закаляют её характер, но подрывают здоровье.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1953 год:</strong> Смерть Сталина. Ахматова встречает это известие сдержанно. Начинается медленный процесс реабилитации. В 1954 году её восстанавливают в Союзе писателей.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1955 год:</strong> Переломный год. Сын освобождён (но ещё не реабилитирован). Ахматова начинает активнее печататься, к ней возвращается официальное признание. Но раны, нанесённые в это десятилетие, не заживут никогда.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 2: ПОЭЗИЯ ПОСЛЕВОЕННЫХ ЛЕТ -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">Главные произведения 1945-1955</h2>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <h3>«Поэма без героя» (1940-1965)</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <p>Главное произведение этих лет, над которым Ахматова работала 25 лет. В послевоенное десятилетие поэма обретает свои окончательные черты. Это размышление о судьбе поколения, о Серебряном веке, о трагедии истории.</p>
+                            <div class="poetry-block">
+                                <i class="fas fa-quote-left me-2"></i>
+                                Я зажгла заветные свечи<br>
+                                И вдвоем с тем, кто не пришел,<br>
+                                Сорок первый встречаю год,<br>
+                                Но Господня сила с нами,<br>
+                                В хрустале утонуло пламя<br>
+                                И вино, как отрава, жжет.
+                            </div>
+                            <p class="mt-3"><strong>Структура:</strong> Три части, посвящения, прозаические вставки. Новаторская форма, сочетающая лирику, эпос и драму.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <h3>Цикл «Слава миру!» (1950)</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="poetry-block">
+                                Всё расхищено, предано, продано,<br>
+                                Чёрной смерти мелькало крыло,<br>
+                                Всё голодной тоскою изглодано,<br>
+                                Отчего же нам стало светло?
+                            </div>
+                            <p class="mt-3"><strong>История создания:</strong> Вынужденный цикл, написанный в надежде облегчить участь сына. Ахматова стыдилась этих стихов, называла их "лубочными". Но они важны как документ эпохи — цена, которую платили поэты.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <h3>«Реквием» (1935-1961)</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="poetry-block">
+                                У меня сегодня много дела:<br>
+                                Надо память до конца убить,<br>
+                                Надо, чтоб душа окаменела,<br>
+                                Надо снова научиться жить.
+                            </div>
+                            <p>Хотя работа началась в 1930-е, окончательная редакция и подготовка к (подпольному) изданию пришлись на послевоенные годы. "Реквием" — памятник всем жертвам террора, стоявший Ахматовой нервного срыва и постоянного страха обысков.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <div class="card-header-custom">
+                            <h3>«Северные элегии» (1945-1955)</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <p>Цикл философской лирики, в котором Ахматова подводит предварительные итоги. Размышления о творчестве, одиночестве, старости, природе поэзии. Вершина позднего периода.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 3: ПОСТАНОВЛЕНИЕ 1946 ГОДА -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="quote-section" style="background-image: url('https://images.unsplash.com/photo-1505664194779-5d07c6a7c42b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');">
+                        <div class="container">
+                            <h2 class="text-white text-center mb-5 display-3">Чёрный август 1946-го</h2>
+                            <div class="big-quote text-center">
+                                <p>"Ахматова является типичной представительницей чуждой нашему народу пустой безыдейной поэзии. Её стихи, пропитанные духом пессимизма и упадничества, наносят вред воспитанию нашей молодёжи."</p>
+                                <p class="mt-4">— Из постановления Оргбюро ЦК ВКП(б)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mt-4">
+                    <div class="content-card p-4">
+                        <h3>Последствия постановления</h3>
+                        <ul class="list-group list-group-flush mt-3">
+                            <li class="list-group-item"><i class="fas fa-times-circle me-2 text-danger"></i> Исключение из Союза писателей СССР</li>
+                            <li class="list-group-item"><i class="fas fa-times-circle me-2 text-danger"></i> Запрет на публикации (до 1950 года только переводы)</li>
+                            <li class="list-group-item"><i class="fas fa-times-circle me-2 text-danger"></i> Карточная система: лишение продовольственных карточек</li>
+                            <li class="list-group-item"><i class="fas fa-times-circle me-2 text-danger"></i> Слежка, обыски, травля в прессе</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mt-4">
+                    <div class="content-card p-4">
+                        <h3>Как Ахматова пережила это</h3>
+                        <p>Лидия Чуковская вспоминала: "Она держалась с удивительным достоинством. Ни разу я не слышала от неё жалоб или просьб о помощи. Она говорила: 'Это пройдёт. Всё проходит'. И продолжала работать, даже когда работы не было". Ахматова занялась переводами — это было единственным легальным способом заработка.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 4: ТРАГЕДИЯ СЫНА -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">Лев Гумилёв: материнский крест</h2>
+                </div>
+                <div class="col-12">
+                    <div class="content-card p-4">
+                        <p>Лев Гумилёв, сын Анны Ахматовой и Николая Гумилёва, был арестован трижды: в 1935, 1938 и 1949 годах. В общей сложности провёл в заключении около 14 лет. В послевоенное десятилетие Ахматова жила в постоянном страхе за сына и делала всё возможное для его освобождения.</p>
+                        
+                        <h4 class="mt-4">Хронология борьбы:</h4>
+                        <ul>
+                            <li><strong>1949:</strong> Третий арест Льва. Ахматова пишет "Славу миру!" и множество прошений.</li>
+                            <li><strong>1950-1953:</strong> Стоит в очередях в тюрьмы, передаёт передачи, пишет письма Сталину и другим руководителям.</li>
+                            <li><strong>1954:</strong> Первое свидание после многих лет разлуки.</li>
+                            <li><strong>1956:</strong> Лев Гумилёв освобождён (уже после хрущёвской оттепели).</li>
+                        </ul>
+                        
+                        <p class="mt-4">Отношения с сыном после освобождения были сложными. Лев обвинял мать в том, что она недостаточно帮他, обижался на её "официальные" стихи. Их примирение произошло уже в последние годы жизни Ахматовой.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 5: ПЕРЕВОДЧЕСКАЯ ДЕЯТЕЛЬНОСТЬ -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">Ахматова-переводчик</h2>
+                </div>
+                <div class="col-md-6">
+                    <div class="content-card p-4">
+                        <h3>Кого переводила</h3>
+                        <ul>
+                            <li>Корейских поэтов (цикл "Из корейской поэзии")</li>
+                            <li>Китайских классиков (Ли Бо, Ду Фу)</li>
+                            <li>Европейских поэтов (Рильке, Гюго, Тагора)</li>
+                            <li>Поэтов народов СССР (узбекская, грузинская, армянская поэзия)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="content-card p-4">
+                        <h3>Значение переводов</h3>
+                        <p>Переводческая работа была для Ахматовой не только способом выжить, но и творческой лабораторией. Через переводы она осваивала новые ритмы, формы, образы, которые потом входили в её оригинальную поэзию. Многие современники считали, что переводы Ахматовой — самостоятельные художественные произведения.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- КОНТЕНТ ДЛЯ ТЕМЫ "ИТОГИ ЖИЗНИ" (скрыт по умолчанию) -->
+        <div id="legacyContent" style="display: none;">
+            <!-- БЛОК 1: ПОСЛЕДНИЕ ГОДЫ -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">1956-1966: Закат и бессмертие</h2>
+                    <div class="content-card p-4">
+                        <p class="fs-5">Последнее десятилетие жизни Ахматовой — время запоздалого признания, мировых триумфов, но и физического угасания. Она подводит итоги, получает международные премии, но остаётся внутренне одинокой и погружённой в воспоминания.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1956 год:</strong> Освобождение сына. Начало "оттепели". Ахматова начинает активнее печататься. К ней приходит новая волна молодых поэтов — Евгений Рейн, Анатолий Найман, Иосиф Бродский (который станет её литературным секретарём).</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1958 год:</strong> Выходит первый после долгого перерыва сборник "Стихотворения". Ахматова возвращается к читателю, хотя многие важные произведения (включая "Реквием") всё ещё не могут быть опубликованы.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1962 год:</strong> Завершает "Поэму без героя" — работу, длившуюся четверть века. В том же году пишет "Северные элегии".</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1964 год:</strong> Триумф в Италии — получение международной премии "Этна-Таормина". Ахматова едет в Европу, где её принимают как живого классика.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1965 год:</strong> Выходит последний прижизненный сборник "Бег времени". Поездка в Англию, получение почётной степени доктора литературы Оксфордского университета. Последний триумф.</p>
+                        
+                        <p class="fs-5 mt-4"><strong>1966 год:</strong> 5 марта Ахматова умирает в санатории в Домодедово. Похоронена в Комарово под Ленинградом. На похороны пришли тысячи людей — несмотря на официальное замалчивание.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 2: МИРОВОЕ ПРИЗНАНИЕ -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="quote-section" style="background-image: url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80');">
+                        <div class="container">
+                            <h2 class="text-white text-center mb-5 display-3">Триумф 1960-х</h2>
+                            <div class="big-quote text-center">
+                                <p>"Я не ожидала, что мои стихи могут быть поняты и оценены так далеко от России. Это значит, что поэзия действительно не знает границ."</p>
+                                <p class="mt-4">— Ахматова о премии "Этна-Таормина"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mt-4">
+                    <div class="content-card p-4">
+                        <h3>Премия "Этна-Таормина" (1964)</h3>
+                        <p>Вручена в Италии за совокупность творчества. Ахматова стала вторым русским поэтом после Бориса Пастернака, получившим эту премию. На церемонии она читала стихи по-русски, и зал аплодировал стоя. Это был момент мирового признания, которое пришло, когда поэтессе было уже 75 лет.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mt-4">
+                    <div class="content-card p-4">
+                        <h3>Оксфордская степень (1965)</h3>
+                        <p>Почётный доктор литературы Оксфордского университета. Ахматова едет в Англию, где встречается с коллегами, читает лекции. Для неё это не просто формальность, а символ связи русской поэзии с мировой культурой. В речи в Оксфорде она говорит о "великом русском слове", которое выстояло в самые страшные годы.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 3: ПОСЛЕДНИЕ СТИХИ -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">Поздняя лирика (1956-1966)</h2>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="content-card p-4">
+                        <h3>«Приморский сонет»</h3>
+                        <div class="poetry-block">
+                            Здесь всё меня переживёт,<br>
+                            Всё, даже ветхие скворешни<br>
+                            И этот воздух, воздух вешний,<br>
+                            Морской свершивший перелёт.
+                        </div>
+                        <p class="mt-3">Одно из последних стихотворений, написанное в Комарово. Предчувствие смерти, но светлое, без трагизма.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="content-card p-4">
+                        <h3>«Земля хотя и не родная...»</h3>
+                        <div class="poetry-block">
+                            Земля хотя и не родная,<br>
+                            Но помнящая все моря,<br>
+                            О ней поют, о ней слагают,<br>
+                            И с ней прощаются, горя.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="content-card p-4">
+                        <h3>«Родная земля»</h3>
+                        <div class="poetry-block">
+                            В заветных ладанках не носим на груди,<br>
+                            О ней стихи навзрыд не сочиняем...
+                        </div>
+                        <p>Манифест поздней Ахматовой: любовь к родине без пафоса, как к чему-то само собой разумеющемуся.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 4: АХМАТОВСКИЕ СИРОТЫ -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">Ученики и последователи</h2>
+                </div>
+                <div class="col-12">
+                    <div class="content-card p-4">
+                        <p>В последние годы вокруг Ахматовой сложился круг молодых поэтов, которых она опекала и наставляла. Они называли себя "ахматовскими сиротами" — в шутку и всерьёз.</p>
+                        
+                        <h4 class="mt-4">Кто входил в круг:</h4>
+                        <ul>
+                            <li><strong>Иосиф Бродский</strong> — будущий нобелевский лауреат, считавший Ахматову своим главным учителем.</li>
+                            <li><strong>Евгений Рейн</strong> — поэт, близкий друг.</li>
+                            <li><strong>Анатолий Найман</strong> — литературный секретарь в последние годы, автор мемуаров "Рассказы о Анне Ахматовой".</li>
+                            <li><strong>Дмитрий Бобышев</strong> — поэт, также оставивший воспоминания.</li>
+                        </ul>
+                        
+                        <p class="mt-4">Ахматова не учила их писать стихи в прямом смысле — она учила быть поэтами, учила достоинству, памяти, связи с традицией. Её комната в Комарово стала местом паломничества для целого поколения.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 5: ЗНАЧЕНИЕ ТВОРЧЕСТВА -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">Ахматова в истории русской культуры</h2>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card p-4">
+                        <h3>Связь времён</h3>
+                        <p>Ахматова стала живым мостом между Серебряным веком и послесталинской эпохой. Она лично знала Блока, Гумилёва, Мандельштама — и передала эстафету Бродскому, Найману, Рейну. Без Ахматовой русская поэзия XX века распалась бы на изолированные отрезки.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-card p-4">
+                        <h3>Нравственный камертон</h3>
+                        <p>В эпоху тотальной лжи Ахматова сохранила верность правде — в жизни и в поэзии. Её "Реквием" стал главным поэтическим документом эпохи террора, а её мужественное поведение в годы травли — примером для многих.</p>
+                    </div>
+                </div>
+                
+                <div class="col-12 mt-4">
+                    <div class="content-card p-4">
+                        <h3>Оценки и цитаты о значении</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><i class="fas fa-quote-left me-2"></i> "Ахматова — это целая эпоха в русской поэзии. Она вместила в себя и интимную лирику, и гражданский пафос, и философские раздумья. После неё писать по-русски так, как будто её не было, невозможно."</p>
+                                <p class="text-end">— Сергей Аверинцев</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><i class="fas fa-quote-left me-2"></i> "Она была последним великим поэтом Серебряного века, но при этом оставалась современной всегда. Её стихи о любви, смерти, памяти будут читать, пока жив русский язык."</p>
+                                <p class="text-end">— Иосиф Бродский</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- БЛОК 6: ПАМЯТЬ -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-4">Увековечение памяти</h2>
+                </div>
+                <div class="col-md-4">
+                    <div class="content-card p-4 text-center">
+                        <i class="fas fa-home fa-3x mb-3" style="color: #8f7e6b;"></i>
+                        <h4>Музеи</h4>
+                        <p>Музей Анны Ахматовой в Фонтанном доме (Санкт-Петербург), музей в Слепнёво, музей в Ташкенте.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="content-card p-4 text-center">
+                        <i class="fas fa-tree fa-3x mb-3" style="color: #8f7e6b;"></i>
+                        <h4>Комарово</h4>
+                        <p>Могила Ахматовой в Комарово — место паломничества. Каждый год 5 марта там собираются почитатели.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="content-card p-4 text-center">
+                        <i class="fas fa-book fa-3x mb-3" style="color: #8f7e6b;"></i>
+                        <h4>Памятники</h4>
+                        <p>Памятники в Санкт-Петербурге, Москве, Ташкенте, Одессе. Мемориальные доски.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК С КНОПКАМИ БЫСТРОГО ПЕРЕКЛЮЧЕНИЯ -->
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <h3 class="mb-4">Быстрый переход между темами</h3>
+                <button class="btn btn-theme btn-war mx-2" onclick="switchTheme('war')">ВОЙНА</button>
+                <button class="btn btn-theme btn-postwar mx-2" onclick="switchTheme('postwar')">ПОСЛЕВОЕННОЕ</button>
+                <button class="btn btn-theme btn-legacy mx-2" onclick="switchTheme('legacy')">ИТОГИ</button>
+            </div>
+        </div>
+
+        <!-- ДОПОЛНИТЕЛЬНЫЙ БЛОК: СРАВНИТЕЛЬНАЯ ТАБЛИЦА -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2 class="display-4 mb-4">Сравнительная характеристика периодов</h2>
+                <div class="content-card p-4">
+                    <table class="table table-custom">
+                        <thead>
+                            <tr>
+                                <th>Период</th>
+                                <th>Ключевые произведения</th>
+                                <th>Основные темы</th>
+                                <th>Художественные особенности</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Война (1941-1945)</strong></td>
+                                <td>"Клятва", "Мужество", "Птицы смерти"</td>
+                                <td>Мужество, патриотизм, блокада, вера в победу</td>
+                                <td>Публицистичность, библеизмы, эпичность</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Послевоенное (1945-1955)</strong></td>
+                                <td>"Поэма без героя", "Реквием", переводы</td>
+                                <td>Память, террор, ожидание, борьба за сына</td>
+                                <td>Сложность формы, трагизм, эзопов язык</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Итоги (1956-1966)</strong></td>
+                                <td>"Бег времени", "Северные элегии"</td>
+                                <td>Итоги, смерть, бессмертие, связь поколений</td>
+                                <td>Классическая ясность, мудрость, афористичность</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ДОПОЛНИТЕЛЬНЫЙ БЛОК: БИБЛИОГРАФИЯ -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2 class="display-4 mb-4">Рекомендуемая литература</h2>
+                <div class="content-card p-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><i class="fas fa-book me-3"></i> <strong>Ахматова А.А.</strong> Собрание сочинений в 6 томах. — М.: Эллис Лак, 1998-2002.</li>
+                        <li class="list-group-item"><i class="fas fa-book me-3"></i> <strong>Чуковская Л.</strong> Записки об Анне Ахматовой. В 3 т. — М.: Время, 2007.</li>
+                        <li class="list-group-item"><i class="fas fa-book me-3"></i> <strong>Найман А.</strong> Рассказы о Анне Ахматовой. — М.: Художественная литература, 1989.</li>
+                        <li class="list-group-item"><i class="fas fa-book me-3"></i> <strong>Хейт А.</strong> Анна Ахматова. Поэтическое странствие. — М.: Радуга, 1991.</li>
+                        <li class="list-group-item"><i class="fas fa-book me-3"></i> <strong>Казак В.</strong> Лексикон русской литературы XX века. — М.: РИК "Культура", 1996.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="text-white">Анна Андреевна Ахматова</h3>
+                    <p class="fs-5 opacity-75">1889 — 1966</p>
+                    <p style="max-width: 500px;" class="mt-4">"Я научила женщин говорить... но, Боже, как их замолчать заставить!" — эти строки стали пророческими. Голос Ахматовой не замолк и после её смерти, продолжая звучать в веках.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white">Разделы</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" onclick="switchTheme('war'); return false;" class="text-white-50 text-decoration-none">Война</a></li>
+                        <li><a href="#" onclick="switchTheme('postwar'); return false;" class="text-white-50 text-decoration-none">Послевоенное</a></li>
+                        <li><a href="#" onclick="switchTheme('legacy'); return false;" class="text-white-50 text-decoration-none">Итоги</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 text-md-end">
+                    <p class="mb-2"><i class="far fa-copyright me-2"></i>Автор: Коннов Артём</p>
+                    <p class="mb-0">2026 год. Все права защищены.</p>
+                    <div class="mt-4">
+                        <i class="fab fa-telegram me-3 fa-2x"></i>
+                        <i class="fab fa-vk me-3 fa-2x"></i>
+                        <i class="fab fa-youtube fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 bg-secondary">
+            <p class="text-center mt-4 small opacity-50">Проект создан на основе архивных материалов, дневников, писем и полного академического собрания сочинений. При подготовке использованы воспоминания Л. Чуковской, А. Наймана, И. Бродского.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript для переключения тем -->
+    <script>
+        function switchTheme(theme) {
+            // Скрываем все контенты
+            document.getElementById('warContent').style.display = 'none';
+            document.getElementById('postwarContent').style.display = 'none';
+            document.getElementById('legacyContent').style.display = 'none';
+            
+            // Показываем нужный
+            if (theme === 'war') {
+                document.getElementById('warContent').style.display = 'block';
+            } else if (theme === 'postwar') {
+                document.getElementById('postwarContent').style.display = 'block';
+            } else if (theme === 'legacy') {
+                document.getElementById('legacyContent').style.display = 'block';
+            }
+            
+            // Меняем класс body для динамической смены цвета акцентов
+            document.body.className = '';
+            document.body.classList.add('theme-' + theme);
+            
+            // Меняем hero секцию
+            const heroSection = document.getElementById('heroSection');
+            const heroTitle = document.getElementById('heroTitle');
+            const heroSubtitle = document.getElementById('heroSubtitle');
+            const heroDesc = document.getElementById('heroDesc');
+            
+            if (theme === 'war') {
+                heroSection.style.background = "linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1541271691003-1c7137a44e06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover";
+                heroTitle.textContent = 'ВОЙНА';
+                heroSubtitle.textContent = 'в судьбе и поэзии Анны Ахматовой (1941-1945)';
+                heroDesc.textContent = '"Я была тогда с моим народом, там, где мой народ, к несчастью, был" — эти строки стали пророческими. В годы Великой Отечественной войны голос Ахматовой зазвучал с небывалой силой.';
+            } else if (theme === 'postwar') {
+                heroSection.style.background = "linear-gradient(135deg, rgba(88, 106, 121, 0.95), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1505664194779-5d07c6a7c42b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover";
+                heroTitle.textContent = 'ПОСЛЕВОЕННОЕ';
+                heroSubtitle.textContent = 'первое послевоенное десятилетие (1945-1955)';
+                heroDesc.textContent = 'Время надежд, опалы, "Поэмы без героя" и борьбы за сына. Десятилетие, вместившее в себя и триумф, и трагедию.';
+            } else if (theme === 'legacy') {
+                heroSection.style.background = "linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80') no-repeat center center/cover";
+                heroTitle.textContent = 'ИТОГИ ЖИЗНИ';
+                heroSubtitle.textContent = 'конец творческого пути. Наследие. Память.';
+                heroDesc.textContent = 'Последнее десятилетие, мировое признание, ученики и осмысление пройденного пути. Анна Ахматова как вечность.';
+            }
+            
+            // Обновляем активный класс в навигации
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-theme="${theme}"]`).classList.add('active');
+        }
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Добавляем обработчики на ссылки навигации
+            document.querySelectorAll('[data-theme]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    switchTheme(this.dataset.theme);
+                });
+            });
+            
+            // Плавный скролл для якорей
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (this.getAttribute('href') !== '#') {
+                        e.preventDefault();
+                        document.querySelector(this.getAttribute('href')).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
